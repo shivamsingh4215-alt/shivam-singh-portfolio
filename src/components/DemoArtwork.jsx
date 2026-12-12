@@ -1,0 +1,20 @@
+import { Link } from 'react-router-dom';
+
+export function DemoArtwork({demo,small=false}){
+ const k=demo.kind;
+ if(k==='restaurant')return <div className="demo-art art-restaurant"><div className="art-menu">MENU　　STORY　　RESERVE <i>↗</i></div><div className="art-plate"><span>✿</span></div><div className="art-serif">saffron<br/><i>& stem</i></div><small>SEASONAL TABLE · OPEN DAILY</small></div>;
+ if(k==='fashion')return <div className="demo-art art-fashion"><div className="art-menu">NOEMA <i>SHOP　 JOURNAL　 BAG (0)</i></div><div className="art-fashion-type">NOTHING<br/>EXTRA.</div><div className="art-bag"><span>N.</span></div><small>THE EVERYDAY EDIT / 01—04</small></div>;
+ if(k==='cafe')return <div className="demo-art art-cafe"><div className="art-menu">GROVE COFFEE <i>MENU　ABOUT　VISIT</i></div><div className="art-cup"><span>G</span></div><div className="art-cafe-type">Take it<br/><i>slow.</i></div><small>FRESHLY ROASTED · ALWAYS NEARBY</small></div>;
+ if(k==='wellness')return <div className="demo-art art-wellness"><div className="art-menu">VERVE <i>OUR STUDIO　CLASSES　BOOK</i></div><div className="art-body-shape"/><div className="art-wellness-type">MOVE<br/>WITH <i>FEELING.</i></div><small>A LITTLE SPACE TO COME BACK TO YOURSELF</small></div>;
+ if(k==='architecture')return <div className="demo-art art-architecture"><div className="art-menu">FORM & FIELD <i>WORK　STUDIO　CONTACT</i></div><div className="art-building"><i/><b/><span/></div><div className="art-architecture-type">Space,<br/><i>considered.</i></div><small>ARCHITECTURE · OBJECTS · EVERYDAY LIFE</small></div>;
+ if(k==='property')return <div className="demo-art art-property"><div className="art-menu">ASTER HOUSE <i>RESIDENCES　LOCATION　VISIT</i></div><div className="art-property-building"><span/><i/><b/></div><div className="art-property-type">A place to<br/>come <i>home.</i></div><small>PRIVATE RESIDENCES · CITY GARDEN DISTRICT</small></div>;
+ if(k==='travel')return <div className="demo-art art-travel"><div className="art-menu">NORTHLINE <i>THE PLACE　STAYS　PLAN A TRIP</i></div><div className="art-mountain mountain-back"/><div className="art-mountain mountain-front"/><div className="art-sun"/><div className="art-travel-type">Find your<br/><i>north.</i></div><small>WILDERNESS CABINS · OPEN ALL SEASONS</small></div>;
+ if(k==='saas')return <div className="demo-art art-saas"><div className="art-menu">◉ ORBITAL <i>PRODUCT　STORIES　LOG IN</i></div><div className="art-saas-window"><div>MY WORKSPACE　　⌕<hr/><b>Good morning, Asha.</b><p>Today, with a little more focus.</p><span>PROJECT ATLAS　　IN REVIEW　↗</span><span>SPRING LAUNCH　　ON TRACK　↗</span></div></div><div className="art-saas-type">Work in<br/><i>orbit.</i></div><small>ONE CALM SPACE FOR YOUR TEAM</small></div>;
+ if(k==='studio')return <div className="demo-art art-studio"><div className="art-menu">ATELIER 08 <i>WORK　WORDS　HELLO</i></div><div className="art-studio-shape shape-a">A</div><div className="art-studio-shape shape-b">08</div><div className="art-studio-type">A studio<br/>for <i>ideas.</i></div><small>INDEPENDENT CREATIVE PRACTICE · EST. 2021</small></div>;
+ return <div className="demo-art art-portfolio"><div className="art-menu">STILLFORM <i>WORK　ABOUT　NOTES</i></div><div className="art-portfolio-grid"><span>01</span><span>02</span><span>03</span></div><div className="art-portfolio-type">Made<br/><i>with intent.</i></div><small>DESIGNER · MAKER · ALWAYS IN PROGRESS</small></div>;
+}
+
+export function DemoCard({demo,index=0}){
+ return <article className="demo-card"><Link to={`/demos/${demo.slug}`} className="demo-card-link"><div className={`demo-card-preview tone-${demo.tone}`}><DemoArtwork demo={demo}/><span className="demo-card-index">{String(index+1).padStart(2,'0')} / CONCEPT</span><span className="demo-card-arrow">↗</span></div><div className="demo-card-meta"><div><span>{demo.category}</span><h3>{demo.name}</h3><p>{demo.description}</p></div><b>OPEN LIVE DEMO ↗</b></div><div className="demo-card-foot"><span>{demo.style}</span><span>INDEPENDENT CONCEPT</span></div></Link></article>
+}
+
